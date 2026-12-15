@@ -120,7 +120,7 @@ internal sealed class MainForm : Form
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(720, 470);
-        MinimumSize = new Size(640, 380);
+        MinimumSize = new Size(640, 430);
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font(Program.UiFontFamily, 9F);
 
@@ -130,10 +130,38 @@ internal sealed class MainForm : Form
         if (!string.IsNullOrWhiteSpace(initialSource)) _sourceBox.Text = initialSource.Trim();
         _destBox = destBox;
 
+        // A selectable preview participates in keyboard navigation. The
+        // actual confirmation still uses the validated, normalized paths.
+        var outcome = new TextBox
+        {
+            Location = new Point(Gutter, 88),
+            Size = new Size(690, 66),
+            Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+            ReadOnly = true,
+            Multiline = true,
+            ScrollBars = ScrollBars.Vertical,
+            BorderStyle = BorderStyle.FixedSingle,
+            BackColor = SystemColors.Info,
+            ForeColor = SystemColors.InfoText,
+            AccessibleName = Strings.OutcomeLabel,
+        };
+        void Preview()
+        {
+            var from = sourceBox.Text.Trim();
+            var to = destBox.Text.Trim();
+            outcome.Text = from.Length == 0 || to.Length == 0 ? Strings.OutcomeHint
+                : string.Format(Strings.OutcomePaths, from, to);
+            outcome.Select(0, 0);
+            outcome.ScrollToCaret();
+        }
+        sourceBox.TextChanged += (_, _) => Preview();
+        destBox.TextChanged += (_, _) => Preview();
+        Preview();
+
         _startButton = new Button
         {
             Text = Strings.StartButton,
-            Location = new Point(Gutter, 95),
+            Location = new Point(Gutter, 166),
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowOnly,
             MinimumSize = new Size(120, 34),
@@ -144,7 +172,7 @@ internal sealed class MainForm : Form
         _cancelButton = new Button
         {
             Text = Strings.CancelButton,
-            Location = new Point(Gutter + 130, 95),
+            Location = new Point(Gutter + 144, 166),
             AutoSize = true,
             AutoSizeMode = AutoSizeMode.GrowOnly,
             MinimumSize = new Size(100, 34),
@@ -162,20 +190,20 @@ internal sealed class MainForm : Form
             MinimumSize = new Size(120, 34),
             Anchor = AnchorStyles.Top | AnchorStyles.Right,
         };
-        _restoreButton.Location = new Point(ClientSize.Width - Gutter - Math.Max(120, _restoreButton.PreferredSize.Width), 95);
+        _restoreButton.Location = new Point(ClientSize.Width - Gutter - Math.Max(120, _restoreButton.PreferredSize.Width), 166);
         _restoreButton.Click += (_, _) => StartRestore(_sourceBox.Text.Trim());
 
         _statusLabel = new Label
         {
             Text = string.Format(Strings.StatusFormat, Strings.StatusIdle),
-            Location = new Point(Gutter, 138),
+            Location = new Point(Gutter, 210),
             Size = new Size(660, 20),
             Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
         };
 
         _progressBar = new ProgressBar
         {
-            Location = new Point(Gutter, 160),
+            Location = new Point(Gutter, 232),
             Size = new Size(690, 18),
             Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
         };
@@ -186,19 +214,23 @@ internal sealed class MainForm : Form
             ScrollBars = ScrollBars.Vertical,
             ReadOnly = true,
             Font = new Font("Consolas", 9F),
-            Location = new Point(Gutter, 185),
-            Size = new Size(690, 250),
+            Location = new Point(Gutter, 262),
+            Size = new Size(690, 190),
             Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
         };
 
         Controls.AddRange(new Control[]
         {
             sourceLabel, _sourceBox, sourceBrowse,
-            destLabel, _destBox, destBrowse,
+            destLabel, _destBox, destBrowse, outcome,
             _startButton, _cancelButton, _restoreButton,
             _statusLabel, _progressBar, _logBox,
         });
 
+        _startButton.EnabledChanged += (_, _) =>
+        {
+            sourceBrowse.Enabled = destBrowse.Enabled = _startButton.Enabled;
+        };
         FormClosing += OnFormClosing;
     }
 

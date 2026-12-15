@@ -40,7 +40,7 @@
     <value>Browse...</value>
   </data>
   <data name="StartButton" xml:space="preserve">
-    <value>Start Move</value>
+    <value>Review move…</value>
   </data>
   <data name="CancelButton" xml:space="preserve">
     <value>Cancel</value>
@@ -235,4 +235,7 @@ All files are back in:
   <data name="LogRestoreCannotVerify" xml:space="preserve">
     <value>Files are back in {0}, but {1} could not be checked, so it was kept: {2}</value>
   </data>
+  <data name="OutcomeLabel" xml:space="preserve"><value>After the move</value></data>
+  <data name="OutcomeHint" xml:space="preserve"><value>Choose both folders to preview where files will go.</value></data>
+  <data name="OutcomePaths" xml:space="preserve"><value>Files will be stored in {1}.&#13;&#10;The original folder {0} will become a link to that location.</value></data>
 </root>
