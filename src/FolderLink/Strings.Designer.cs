@@ -37,6 +37,9 @@ internal static class Strings
     internal static string SourceFolderLabel => Get(nameof(SourceFolderLabel));
     internal static string DestFolderLabel => Get(nameof(DestFolderLabel));
     internal static string BrowseButton => Get(nameof(BrowseButton));
+    internal static string OutcomeLabel => Get(nameof(OutcomeLabel));
+    internal static string OutcomeHint => Get(nameof(OutcomeHint));
+    internal static string OutcomePaths => Get(nameof(OutcomePaths));
     internal static string StartButton => Get(nameof(StartButton));
     internal static string CancelButton => Get(nameof(CancelButton));
     internal static string SourceBrowseDialogDescription => Get(nameof(SourceBrowseDialogDescription));
