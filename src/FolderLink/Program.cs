@@ -119,8 +119,8 @@ internal sealed class MainForm : Form
         // whole form + controls grow together on a scaled display.
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(720, 470);
-        MinimumSize = new Size(640, 430);
+        ClientSize = new Size(760, 520);
+        MinimumSize = new Size(640, 465);
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font(Program.UiFontFamily, 9F);
 
@@ -219,13 +219,53 @@ internal sealed class MainForm : Form
             Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
         };
 
-        Controls.AddRange(new Control[]
+        // Keep both paths aligned while localised labels, buttons and DPI change.
+        var layout = new TableLayoutPanel
         {
-            sourceLabel, _sourceBox, sourceBrowse,
-            destLabel, _destBox, destBrowse, outcome,
-            _startButton, _cancelButton, _restoreButton,
-            _statusLabel, _progressBar, _logBox,
-        });
+            Dock = DockStyle.Fill, Padding = new Padding(16), ColumnCount = 3, RowCount = 8,
+        };
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        for (int i = 0; i < 8; i++)
+            layout.RowStyles.Add(i == 7 ? new RowStyle(SizeType.Percent, 100) : new RowStyle(SizeType.AutoSize));
+
+        void Put(Control control, int column, int row, int span = 1)
+        {
+            control.Margin = new Padding(4, 5, 4, 5);
+            control.TabIndex = row * 3 + column;
+            layout.Controls.Add(control, column, row);
+            layout.SetColumnSpan(control, span);
+        }
+        void PathRow(int row, Label label, TextBox field, Button browse)
+        {
+            label.AutoSize = true;
+            label.Anchor = AnchorStyles.Left;
+            field.Dock = DockStyle.Fill;
+            field.AccessibleName = label.Text.TrimEnd(':');
+            browse.Anchor = AnchorStyles.Right;
+            Put(label, 0, row);
+            Put(field, 1, row);
+            Put(browse, 2, row);
+        }
+        PathRow(0, sourceLabel, _sourceBox, sourceBrowse);
+        PathRow(1, destLabel, _destBox, destBrowse);
+        Put(new Label { Text = Strings.OutcomeLabel, AutoSize = true, Font = _startButton.Font }, 0, 2, 3);
+        outcome.Dock = DockStyle.Fill;
+        Put(outcome, 0, 3, 3);
+        var actions = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill, WrapContents = true };
+        actions.Controls.AddRange(new Control[] { _startButton, _cancelButton });
+        Put(actions, 0, 4, 2);
+        _restoreButton.Anchor = AnchorStyles.Right;
+        Put(_restoreButton, 2, 4);
+        _statusLabel.Dock = DockStyle.Fill;
+        _statusLabel.AutoEllipsis = true;
+        _progressBar.Dock = DockStyle.Fill;
+        _logBox.Dock = DockStyle.Fill;
+        Put(_statusLabel, 0, 5, 3);
+        Put(_progressBar, 0, 6, 3);
+        Put(_logBox, 0, 7, 3);
+        Controls.Add(layout);
 
         _startButton.EnabledChanged += (_, _) =>
         {
