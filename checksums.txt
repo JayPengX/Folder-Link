@@ -6,4 +6,4 @@ On Windows (PowerShell):
 On Linux/macOS:
     sha256sum FolderLink.exe
 
-a393e665db02bf9537efb684a2841b633f405272de6ad7cff52bbacdf5c888ad  FolderLink.exe
+cc200ad65140156e3b9c00be52078db0d5940fd85477497f7267c9bc7177fb68  FolderLink.exe
