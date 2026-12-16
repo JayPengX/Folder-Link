@@ -35,7 +35,7 @@
     <value>瀏覽...</value>
   </data>
   <data name="StartButton" xml:space="preserve">
-    <value>開始搬移</value>
+    <value>確認搬移內容…</value>
   </data>
   <data name="CancelButton" xml:space="preserve">
     <value>取消</value>
@@ -230,4 +230,7 @@ mklink /D "{1}" "{2}"</value>
   <data name="LogRestoreCannotVerify" xml:space="preserve">
     <value>檔案已移回 {0}，但無法檢查 {1}，所以保留了它：{2}</value>
   </data>
+  <data name="OutcomeLabel" xml:space="preserve"><value>搬移後的位置</value></data>
+  <data name="OutcomeHint" xml:space="preserve"><value>請選擇來源與目的資料夾，預覽搬移後的位置。</value></data>
+  <data name="OutcomePaths" xml:space="preserve"><value>檔案將存放在 {1}。&#13;&#10;原本的資料夾 {0} 會變成指向該位置的連結。</value></data>
 </root>
